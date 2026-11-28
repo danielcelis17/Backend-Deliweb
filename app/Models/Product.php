@@ -19,6 +19,13 @@ class Product extends Model
         'subcategory_id'
     ];
 
+    protected function image(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => Storage::utl($this->image_path),
+        );
+    }
+
     //Relacion uno a muchos inversa
     public function subcategory(){
         return $this->belongsTo(Subcategory::class);

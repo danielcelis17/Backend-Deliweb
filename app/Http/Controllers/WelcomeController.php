@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cover;
 use Illuminate\Http\Request;
 
 class WelcomeController extends Controller
@@ -16,6 +17,10 @@ class WelcomeController extends Controller
             })
             ->get();
 
-        return view('welcome', compact('covers'));
+        $lastProducts = Product::orderBy('created_at', 'desc')
+                ->take(12)
+                ->get();
+
+        return view('welcome', compact('covers', 'lastProducts'));
     }
 }
