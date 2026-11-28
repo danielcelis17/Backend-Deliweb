@@ -124,7 +124,7 @@
                         @foreach ($families as $family)
 
                             <li>
-                                <a href=""
+                                <a href="{{route('families.show', $family)}}"
                                     class="flex items-center justify-between px-4 py-4 text-gray-700 hover:bg-purple-200">
                                     {{ $family->name }}
 
@@ -151,7 +151,7 @@
                             {{$this->familyName}}
                         </p>
 
-                        <a href="" class="btn btn-purple">
+                        <a href="{{route('families.show', $family)}}" class="btn btn-purple">
                             Ver todo
                         </a>
 
