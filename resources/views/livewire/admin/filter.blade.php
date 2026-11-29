@@ -1,10 +1,10 @@
 <div class="bg-white py-12">
     
-    <x-container class="px-4 flex">
+    <x-container class="px-4 md:flex">
 
         @if (count($options))
             
-            <aside class="w-52 flex-shrink-0 mr-8">
+            <aside class="md:w-52 md:flex-shrink-0 md:mr-8 mb-8 md:mb-0">
 
             <ul class="space-y-4">
                 @foreach ($options as $option)
@@ -46,7 +46,7 @@
 
         @endif
 
-        <div class="flex-1">
+        <div class="md:flex-1">
 
             <div class="flex items-center">
                 <span class="mr-2">
@@ -70,7 +70,7 @@
 
             <hr class="my-4">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
                 @foreach ($products as $product)
 

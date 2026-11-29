@@ -35,6 +35,6 @@ class Filter extends Component
         })
         ->paginate(12);
 
-        return view('families.show', compact('products'));
+        return view('livewire.filter', compact('products'));
     }
 }
