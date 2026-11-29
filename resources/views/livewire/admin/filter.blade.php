@@ -34,7 +34,7 @@
                                             wire:model.live="selected_features"
                                             class="mr-2" />
 
-                                        {{ $features->description }}
+                                        {{ $features['description'] }}
                                     </label>
                                 </li>
 
@@ -56,7 +56,7 @@
                     Ordenar por:
                 </span>
 
-                <x-select>
+                <x-select wire:model.live="orderBy">
                     <option value="1">
                         Relevancia
                     </option>
@@ -101,8 +101,6 @@
             <div class="mt-8">
                 {{$products->links()}}
             </div>
-
-            @dump($selected_features)
         </div>
 
     </x-container>

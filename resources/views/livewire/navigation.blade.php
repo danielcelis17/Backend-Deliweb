@@ -22,7 +22,7 @@
                 </h1>
 
                 </div class="flex-1 hidden md:block">
-                    <x-input class="w-full" placeholder="Buscar por producto, tienda o marca" />
+                    <x-input oninput="search(this.value)" class="w-full" placeholder="Buscar por producto, tienda o marca" />
                 </div>
 
                 <div class="flex items-center space-x-4 md:space-x-8">
@@ -190,5 +190,18 @@
             </div>
 
     </div>
+
+
+    @push('js')
+
+        <script>
+            function search(value) {
+                Livewire.dispatch('search', {
+                    search: value
+                })
+            }
+        </script>
+        
+    @endpush
 
 </div>

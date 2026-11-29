@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Product;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Filter extends Component
@@ -18,6 +19,8 @@ class Filter extends Component
 
     public $orderBy = 1;
 
+    public $search;
+
     public function mount()
     {
         $options = Option::whereHas('products.subcategory.category', function($query){
@@ -30,6 +33,12 @@ class Filter extends Component
             }
         ])
         ->get()->toArray();
+    }
+
+    #[On('search')]
+    public function search($search)
+    {
+        $this->search = $search;
     }
 
     public function render()
@@ -51,6 +60,9 @@ class Filter extends Component
             $query<whereHas('variants.features', function($query){
                 $query->whereIn('features.id', $this->selected_features);
             });
+        })
+        ->when($this->search, function($query){
+            $query->where('name', 'like', '%'.this->search.'%');
         })
         ->paginate(12);
 
