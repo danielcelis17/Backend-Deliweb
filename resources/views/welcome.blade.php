@@ -34,8 +34,6 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 
-        </div>
-
             @foreach ($lastProducts as $product)
 
                 <article class="bg-white shadow rounded overflow-hidden">
@@ -50,13 +48,14 @@
                             S/ {{$product->price}}
                         </p>
 
-                        <a href="btn btn-blue block w-full text-center">
+                        <a href="btn btn-purple block w-full text-center">
                             Ver más
                         </a>
                     </div>
                 </article>
                 
             @endforeach
+        </div>
 
     </x-container>
 
