@@ -162,7 +162,7 @@
                             
                             <li>
 
-                                <a href="" class="text-purple-600 font-semibold text-lg">
+                                <a href="{{route('categories.show'), $category}}" class="text-purple-600 font-semibold text-lg">
                                     {{$category->name}}
                                 </a>
 

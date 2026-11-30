@@ -29,7 +29,7 @@
     </x-container>
 
     @livewire('filter', [
-        'family_id' => $family->id,
+        'category_id' => $category->id,
     ])
 
 </x-app-layout>
