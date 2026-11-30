@@ -14,6 +14,7 @@ class Filter extends Component
 
     public $family_id;
     public $category_id;
+    public $subcategory_id;
 
     public $options = [];
 
@@ -39,6 +40,17 @@ class Filter extends Component
         ->when($this->category_id, function ($query) {
             $query->whereHas('products.subcategory', function ($query) {
                 $query->where('category_id', $this->category_id);
+            })->with([
+                'features' => function ($query) {
+                    $query->whereHas('variants.product.subcategory', function ($query) {
+                        $query->where('category_id', $this->category_id);
+                    });
+                },
+            ]);
+        })
+        ->when($this->subcategory_id, function ($query) {
+            $query->whereHas('products', function ($query) {
+                $query->where('subcategory_id', $this->subcategory_id);
             })->with([
                 'features' => function ($query) {
                     $query->whereHas('variants.product.subcategory', function ($query) {
@@ -78,6 +90,9 @@ class Filter extends Component
                 $query->whereHas('subcategory', function($query){
                     $query->where('category_id', $this->category_id);
                 });
+            })
+            ->when($this->subcategory_id, function ($query) {
+                    $query->where('subcategory_id', $this->subcategory_id);
             })
             ->when($this->orderBy == 1, function ($query) {
                 $query->orderBy('created_at', 'desc');
