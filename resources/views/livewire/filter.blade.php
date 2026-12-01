@@ -89,7 +89,7 @@
                             S/ {{$product->price}}
                         </p>
 
-                        <a href="btn btn-purple block w-full text-center">
+                        <a href="{{route('products.show', $product)}}" class="btn btn-purple block w-full text-center">
                             Ver más
                         </a>
                     </div>

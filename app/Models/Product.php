@@ -59,6 +59,15 @@ class Product extends Model
         });
     }
 
+    public function scopeSelectFeatures($query, $selected_features)
+    {
+        return $query->when($selected_features, function ($query, $selected_features) {
+            $query->whereHas('variants.features', function ($query) use ($selected_features) {
+                $query->whereIn('features_id', (array) $selected_features);
+            });
+        });
+    }
+
     protected function image(): Attribute
     {
         return Attribute::make(
