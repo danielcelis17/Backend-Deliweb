@@ -24,3 +24,12 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 });
+
+Route::get('prueba', function(){
+
+    Cart::instance('shopping');
+
+    return Cart::content();
+
+
+});
