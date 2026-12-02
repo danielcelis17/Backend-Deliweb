@@ -50,6 +50,8 @@ class AddToCartVariants extends Component
             Cart::store(auth()->id());
         }
 
+        $this->dispatch('cartUpdated');
+
         $this->dispatch('swal', [
             'icon' => 'success',
             'title' => '¡Bien hecho!',
