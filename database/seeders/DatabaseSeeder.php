@@ -22,8 +22,12 @@ class DatabaseSeeder extends Seeder
         // \App\Models\Family::factory(10)->create();
 
         \App\Models\Family::factory()->create([
-            'name' => 'Daniel Celis',
+            'name' => 'Daniel Steven',
+            'last_name' => 'Celis Paredes',
+            'document_type' => '1',
+            'document_number' => '87654321',
             'email' => 'Deliweb@gmail.com',
+            'phone' => '987654321',
             'password' => bcrypt('12345678')
         ]);
 
