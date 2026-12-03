@@ -11,6 +11,30 @@ class ShoppingCart extends Component
         Cart:instance('shopping');
     }
 
+    public function decrease($rowId)
+    {
+        Cart::instance('shopping');
+        $item = Cart::get($rowId);
+
+        if ($item->qty > 1) {
+            Cart::update($rowId, $item->qty - 1);
+        }else{
+            Cart::remove($rowId);
+        }
+    }
+
+    public function increase($rowId)
+    {
+        Cart::instance('shopping');
+        Cart::update($rowId, Cart::get($rowId)->qty + 1);
+
+        if (auth()->check()) {
+            Cart::store(auth()->id());
+        }
+
+        $this->dispatch('cartUpdated', Cart::count());
+    }
+
     public function render()
     {
         return view('livewire.shopping-cart');
