@@ -7,7 +7,8 @@
                     Carrito de compras ({{Cart::count()}} productos)
                 </h1>
 
-                <button class="font-semibold text-gray-600 hover:text-purple-500 underline hover:no-under">
+                <button class="font-semibold text-gray-600 hover:text-purple-500 underline hover:no-underline"
+                    wire:click="destroy()">
                     Limpiar carro
                 </button>
             </div>
@@ -26,7 +27,8 @@
                                     </a>
                                 </p>
 
-                                <button class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-semibold rounded px-2.5 py-0.5">
+                                <button class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-semibold rounded px-2.5 py-0.5"
+                                wire:click="remove('{{$item->rowId}}')">
                                     <i class="fa-solid fa-xmark"></i>
                                     Quitar
                                 </button>
@@ -37,7 +39,8 @@
                             </p>
 
                             <div class="ml-auto space-x-3">
-                                <button class="btn btn-gray">
+                                <button class="btn btn-gray"
+                                    wire:click="decrease('{{$item->rowId}}')">
                                     -
                                 </button>
 
@@ -46,7 +49,7 @@
                                 </span>
 
                                 <button class="btn btn-gray"
-                                    x-on:click="qty = qty + 1">
+                                    wire:click="increase('{{$item->rowId}}')">
                                     +
                                 </button>
                             </div>
