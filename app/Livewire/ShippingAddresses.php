@@ -2,11 +2,16 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Forms\CreateAddressForm;
 use Livewire\Component;
 
 class ShippingAddresses extends Component
 {
     public $addresses;
+
+    public $newAddress = true;
+
+    public CreateAddressForm $createAddress;
 
     public function mount()
     {
