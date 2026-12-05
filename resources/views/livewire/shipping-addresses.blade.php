@@ -11,6 +11,8 @@
         <div class="p-4">
 
             @if ($newAddress)
+
+                <x-validation-errors class="mb-6" />
                 
                 <div class="grid grid-cols-4 gap-4">
 
@@ -153,7 +155,9 @@
                             </button>
                         </div>
                         <div>
-                            <button class="btn btn-purple w-full">
+                            <button
+                                wire:click="store"
+                                class="btn btn-purple w-full">
                                 Guardar
                             </button>
                         </div>

@@ -25,8 +25,15 @@ class ShippingAddresses extends Component
             'document_number' => auth()->user()->document_number,
             'phone' => auth()->user()->phone,
         ];
+
     }
 
+    public function store()
+    {
+        $this->createAddress->save();
+        $this->addresses = Address::where('user_id', auth()->id())->get();
+        $this->newAddress = false;
+    }
 
     public function render()
     {
