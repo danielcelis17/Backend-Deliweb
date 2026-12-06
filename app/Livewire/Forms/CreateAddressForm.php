@@ -34,8 +34,7 @@ class CreateAddressForm extends Form
         ];
     }
 
-    public function validationAttributes()
-    {
+    public function validationAttributes() {
         return [
             'type' => 'tipo de dirección',
             'description' => 'descripción',
