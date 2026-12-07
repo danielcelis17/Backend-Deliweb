@@ -48,7 +48,8 @@
                                 </label>
 
                                 <div class="p-4 bg-gray-100 flex justify-center border-t border-gray-400"
-                                    x-show="pago == 1">
+                                    x-cloak
+                                    x-show="pago == 2">
 
                                     <div>
                                         <p>1. Pago por depósito o transferencia bancaria:</p>
