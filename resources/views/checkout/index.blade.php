@@ -145,9 +145,10 @@
                 </div>
 
                 <div>
-                    <button class="btn btn-purple w-full">
+                    <button onclick="VisanetCheckout.open()" class="btn btn-purple w-full">
                         Finalizar pedido
                     </button>
+
                 </div>
 
                 </div>
@@ -156,5 +157,40 @@
         </div>
 
     </div>
+
+    @push('js')
+        
+    <script type="text/javascript" src="{{config('services.niubiz.url_js')}}">
+        </script>
+
+        <script type="text/javascript">
+
+            document.addEventListener('DOMContentLoaded', function() {
+
+                let purchasenumber = Math.floor(Math.random() * 1000000000);
+                let amount = {{ Cart::instance('shopping')->subtotal() + 5 }};
+
+                VisanetCheckout.configure({
+                        sessiontoken:'{{$session_token}}',
+                        channel:'web',
+                        merchantid:"{{config('services.niubiz.merchant_id')}}",
+                        purchasenumber: purchasenumber,
+                        amount: amount,
+                        expirationminutes:'20',
+                        timeouturl:'about:blank',
+                        merchantlogo:'img/comercio.png',
+                        formbuttoncolor:'#000000',
+                        action:'paginaRespuesta',
+                        complete: function(params) {
+                            alert(JSON.stringify(params));
+                        }
+                    });          
+
+                });
+
+            });
+
+        </script>
+        @endpush
 
 </x-app-layout>
