@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class CheckoutController extends Controller
 {
@@ -52,5 +54,29 @@ class CheckoutController extends Controller
         ->json();
 
         return $response['sessionKey'];
+
+        public function paid(Request $request)
+        {
+            $access_token = $this->generateAccessToken();
+            $merchant_id = config('services.niubiz.merchant_id')
+            $url_api = config('services.niubiz.url_api') . "/api.authorization/v3/authorizartion/ecommerce/{$merchant_id}";
+
+            $response = Http::withHeaders([
+                'Authorization' => $access_token,
+                'Content-type' => 'application/json',
+            ])->post($url_api, [
+                "channel" => "web",
+                "captureType" => "manual",
+                "countable" => true,
+                "orden" => [
+                    "tokenId" => $request->transactionToken,
+                    "purchaseNumber" => $request->purchasenumber,
+                    "amount" => $request->amount,
+                    "currency" => "PEN",
+                ]
+            ])->json();
+
+            return $response;
+        }
     }
 }

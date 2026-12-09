@@ -180,7 +180,7 @@
                         timeouturl:'about:blank',
                         merchantlogo:'img/comercio.png',
                         formbuttoncolor:'#000000',
-                        action:'paginaRespuesta',
+                        action:"{{route('checkout.paid'}}?amount=" + amount + "&purchaseNumber" + purchasenumber,
                         complete: function(params) {
                             alert(JSON.stringify(params));
                         }

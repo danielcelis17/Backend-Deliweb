@@ -22,7 +22,9 @@ Route::get('cart', [CartController::class, 'index'])->name('cart.index');
 
 Route::get('shipping', [ShippingController::class, 'index'])->name('shipping.index');
 
-Route::get('checkout', [CheckoutController::class, 'index'])->name('checkout.index')
+Route::get('checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+
+Route::post('checkout/paid', [CheckoutController::class, 'paid'])->name('checkout.paid')
 
 Route::middleware([
     'auth:sanctum',
