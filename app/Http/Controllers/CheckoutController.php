@@ -76,7 +76,13 @@ class CheckoutController extends Controller
                 ]
             ])->json();
 
-            return $response;
+            session()->flash();
+
+            if (isset($response['dataMap']) && $response['dataMap']['ACTION_CODE'] == '000') {
+                
+                return redirect()->route('gracias');
+
+            }
         }
     }
 }
