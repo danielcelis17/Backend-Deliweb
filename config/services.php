@@ -30,7 +30,7 @@ return [
         'password' => env('NIUBIZ_PASSWORD'),
         'url_api' => env('NIUBIZ_URL_API'),
         'url_js' => env('NIUBIZ_URL_JS')
-    ]
+    ],
 
     'resend' => [
         'key' => env('RESEND_KEY'),
