@@ -8,4 +8,6 @@
     ],
 ]">
 
+    @livewire('admin.orders.order-table')
+
 </x-admin-layout>
