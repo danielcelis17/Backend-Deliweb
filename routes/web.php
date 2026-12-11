@@ -8,6 +8,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShippingController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\WelcomeController;
+use App\Models\Order;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WelcomeController::class, 'index'])->name('welcome.index');
@@ -41,7 +43,18 @@ Route::middleware([
 });
 
 Route::get('prueba', function () {
-    Cart::instance('shopping');
 
-    return Cart::content();
+    $order = Order::first();
+
+    $pdf = Pdf::loadView('orders.ticket', compact('order'))->setPaper('a5');
+
+    $pdf->save(storage_path('app/public/tickets/ticket-' . $order->id . '.pdf'));
+
+    $order->pdf_path = 'tickets/ticket-' . $order->id . '.pdf';
+    $order->save();
+
+    return "Ticket generado correctamente";
+
+    return view('orders.ticket', compact('order'));
+
 });
