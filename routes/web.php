@@ -52,9 +52,5 @@ Route::get('prueba', function () {
 
     $order->pdf_path = 'tickets/ticket-' . $order->id . '.pdf';
     $order->save();
-
-    return "Ticket generado correctamente";
-
-    return view('orders.ticket', compact('order'));
-
+    
 });
