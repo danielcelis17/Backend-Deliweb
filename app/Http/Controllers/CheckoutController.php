@@ -76,14 +76,27 @@ class CheckoutController extends Controller
                 ]
             ])->json();
 
-            /* return $response; */
-
             session()->flash('niubiz', [
                 'response' => $response,
                 "purchaseNumber" => $request->purchaseNumber,
             ]);
 
             if (isset($response['dataMap']) && $response['dataMap']['ACTION_CODE'] == '000') {
+
+                $address = Address::where('user_id', auth())
+                            ->where('default', true)
+                            ->first();
+
+                Order::create([
+                    'user_id' => auth()->id(),
+                    'content' => Cart::instance('shopping')->content(),
+                    'address' => $address,
+                    'payment_id' => $response['dataMap']['TRANSACTION_ID'],
+                    'total' => Cart::subtotal(),
+                ]);
+
+                Cart::destroy();
+
                 return redirect()->route('gracias');
             }
 

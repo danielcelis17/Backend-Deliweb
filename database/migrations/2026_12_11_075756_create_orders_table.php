@@ -18,13 +18,13 @@ return new class extends Migration
                 ->constrained()
                 ->onDelete('cascade');
 
-            $table->string('pdf_path');
+            $table->string('pdf_path')->nullable();
 
             $table->json('content');
             $table->json('address');
 
-            $table->integer('payment_method');
-            $table->string('payment_id')->nullable();
+            $table->integer('payment_method')->default(1);
+            $table->string('payment_id');
 
             $table->float('total');
 
