@@ -24,9 +24,7 @@
 
                 <p>
                     <b>Fecha y hora del pedido:</b>
-                    {{
-                        now()->createFromFormat('ymdHis', $response['dateMap']['TRANSACTION_DATE'])->format('d-m-Y H:i:s')
-                    }}
+                    {{ now()->createFromFormat('ymdHis', $response['dateMap']['TRANSACTION_DATE'])->format('d-m-Y H:i:s') }}
                 </p>
 
                 <p>

@@ -148,8 +148,48 @@
                     <button onclick="VisanetCheckout.open()" class="btn btn-purple w-full">
                         Finalizar pedido
                     </button>
-
                 </div>
+
+                @if (session('niubiz'))
+
+                    @php
+                        $niubiz = session('niubiz');
+
+                        $response = $niubiz['response'];
+                        $purchaseNumber = $niubiz['purchaseNumber'];
+                    @endphp
+
+                    @isset($response["data"])
+                    <div class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft mt-8" 
+                        role="alert">
+
+                        <p class="mb-4">
+                            {{$response['data']['ACTION_DESCRIPTION']}}
+                        </p>
+
+                        <p>
+                            <p>Número de pedido</p>
+                            {{purchaseNumber}}
+                        </p>
+
+                        <p>
+                            <b>
+                                Fecha y hora del pedido
+                            </b>
+
+                            {{ now()->createFromFormat('ymdHis', $response['date']['TRANSACTION_DATE'])->format('d-m-Y H:i:s') }}
+                        </p>
+
+                        @isset($response['data']['CARD'])
+                            <p>
+                                <b>Tarjeta:</b>
+                                {{$response['data']['CARD']}} ({{$response['data']['BRAND']}})
+                            </p>
+                        @endisset
+
+                    </div>
+                    @endisset    
+                @endif
 
                 </div>
             </div>
